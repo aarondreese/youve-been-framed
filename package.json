@@ -10,7 +10,9 @@
     "build": "npm run build:react && npm run build:electron",
     "build:react": "webpack --mode production --config webpack.renderer.config.js",
     "build:electron": "tsc -p tsconfig.main.json",
-    "package": "npm run build && electron-builder",
+    "package": "npm run build && electron-builder --win",
+    "package:mac": "npm run build && electron-builder --mac",
+    "package:all": "npm run build && electron-builder --win --mac",
     "dist": "npm run build && electron-builder --win --x64 -c.win.certificateFile=null",
     "postinstall": "electron-builder install-app-deps"
   },
@@ -67,6 +69,35 @@
         "portable"
       ],
       "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.business",
+      "icon": "build/icon.icns"
+    },
+    "dmg": {
+      "title": "You've Been Framed",
+      "icon": "build/icon.icns",
+      "background": "build/background.png",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 180
+        },
+        {
+          "x": 400,
+          "y": 180,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
